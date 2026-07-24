@@ -1,0 +1,129 @@
+site_name: BHIL Colophon Specification
+site_description: >-
+  An append-only trailing metadata block for SKILL.md files and the artifacts
+  they produce. Front matter is a promise; end matter is a receipt.
+site_author: Barry Hurd Intelligence Lab
+site_url: https://polymathwizard.github.io/BHIL-Colophon-Spec/
+repo_url: https://github.com/PolymathWizard/BHIL-Colophon-Spec
+repo_name: PolymathWizard/BHIL-Colophon-Spec
+edit_uri: edit/main/
+copyright: >-
+  Code and schemas MIT · Content CC BY 4.0 ·
+  Barry Hurd Intelligence Lab — Human-Directed. AI-Enabled. Commercially Tested.
+
+docs_dir: docs
+
+theme:
+  name: material
+  language: en
+  icon:
+    logo: material/file-document-outline
+    repo: fontawesome/brands/github
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: indigo
+      accent: indigo
+      toggle:
+        icon: material/weather-night
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: indigo
+      accent: indigo
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to light mode
+  features:
+    - navigation.instant
+    - navigation.tracking
+    - navigation.sections
+    - navigation.top
+    - navigation.indexes
+    - toc.follow
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+    - content.action.edit
+    - content.tooltips
+
+nav:
+  - Home: index.md
+  - Specification:
+      - Rationale: spec/01-rationale.md
+      - Tokenomics: spec/02-tokenomics.md
+      - Two Document Types: spec/03-document-types.md
+      - The Capability Model: spec/04-capability-model.md
+      - Routed Block Schemas: spec/05-block-schemas.md
+      - Binary Sidecars: spec/06-binary-sidecars.md
+      - The Chain: spec/07-chain.md
+      - HITL and Supervision: spec/08-hitl.md
+      - Failure Modes: spec/09-failure-modes.md
+  - Guides:
+      - Quickstart: guides/quickstart.md
+      - Migration Path: guides/migration-path.md
+      - Authoring Front Matter: guides/authoring-front-matter.md
+      - Obsidian and Dataview: guides/obsidian-dataview.md
+      - Running a Promotion Review: guides/promotion-ladder.md
+  - Reference:
+      - Conformance: reference/conformance.md
+      - Field Reference: reference/field-reference.md
+      - The CORTEX Ladder: reference/ladder-levels.md
+      - Glossary: reference/glossary.md
+      - Schema: reference/schema.md
+  - Decisions:
+      - ADR-0001 End matter over front matter: decisions/adr-0001-end-matter-over-front-matter.md
+      - ADR-0002 Capability split routing: decisions/adr-0002-capability-split-routing.md
+      - ADR-0003 Sidecars for binaries: decisions/adr-0003-sidecar-for-binaries.md
+      - ADR-0004 Append-only hash chain: decisions/adr-0004-hash-chain-append-only.md
+      - ADR-0005 Open questions: decisions/adr-0005-open-questions-deferred.md
+  - Support:
+      - FAQ: support/faq.md
+      - Troubleshooting: support/troubleshooting.md
+      - Instrument Your First Skill: support/articles/instrument-your-first-skill.md
+      - Validate a Colophon: support/articles/validate-a-colophon.md
+      - Read the Promotion Backlog: support/articles/read-the-promotion-backlog.md
+  - Contributing: contributing.md
+  - Changelog: changelog.md
+
+markdown_extensions:
+  - abbr
+  - admonition
+  - attr_list
+  - def_list
+  - footnotes
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+      toc_depth: 3
+  - pymdownx.details
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - pymdownx.snippets:
+      base_path: ['.']
+      check_paths: true
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.tasklist:
+      custom_checkbox: true
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+
+plugins:
+  - search
+  - git-revision-date-localized:
+      enable_creation_date: true
+      fallback_to_build_date: true
+
+extra:
+  social:
+    - icon: fontawesome/brands/github
+      link: https://github.com/PolymathWizard
+    - icon: fontawesome/brands/linkedin
+      link: https://www.linkedin.com/in/barryhurd
+  generator: false

@@ -1,0 +1,15 @@
+# The colophon chain seals byte ranges. CRLF conversion silently breaks seals.
+# See docs/spec/07-chain.md and docs/spec/09-failure-modes.md (Editor mangling).
+* text=auto eol=lf
+*.md text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.json text eol=lf
+*.py text eol=lf
+
+# Binary deliverables carry sidecar colophons; never touch their bytes.
+*.docx binary
+*.pptx binary
+*.xlsx binary
+*.pdf binary
+*.png binary

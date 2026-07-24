@@ -1,0 +1,52 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bhil-colophon"
+version = "0.2.0"
+description = "Reference parser, chain verifier, validator, and router for the BHIL Colophon end-matter specification."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Barry Hurd", email = "barry@barryhurd.com" }]
+keywords = ["agent-skills", "metadata", "provenance", "end-matter", "colophon", "hitl"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Software Development :: Documentation",
+]
+dependencies = ["PyYAML>=6.0"]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.4", "ruff>=0.4", "jsonschema>=4.20"]
+docs = ["mkdocs-material>=9.5", "mkdocs-git-revision-date-localized-plugin>=1.2"]
+
+[project.urls]
+Homepage = "https://github.com/PolymathWizard/BHIL-Colophon-Spec"
+Documentation = "https://polymathwizard.github.io/BHIL-Colophon-Spec/"
+Issues = "https://github.com/PolymathWizard/BHIL-Colophon-Spec/issues"
+
+[project.scripts]
+colophon = "bhil_colophon.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+bhil_colophon = ["py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q --strict-markers"
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]

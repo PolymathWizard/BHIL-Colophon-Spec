@@ -1,6 +1,11 @@
 MIT License
 
-Copyright (c) 2026 Barry Hurd
+Copyright (c) 2026 Barry Hurd / Barry Hurd Intelligence Lab
+
+Applies to the code, schemas, and tooling in this repository: src/, tests/,
+tools/, schema/, examples/, and all configuration files. Documentation and
+specification prose are licensed separately under CC BY 4.0 — see
+LICENSE-CONTENT.
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal

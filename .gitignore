@@ -1,0 +1,25 @@
+# Client engagement artifacts never leave the machine they were produced on.
+engagements/*
+!engagements/.gitkeep
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+
+# MkDocs
+site/
+
+# Quarantine output from the reference router
+quarantine/
+.colophon-cache/
+
+# OS
+.DS_Store
+Thumbs.db

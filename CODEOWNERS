@@ -1,0 +1,14 @@
+# Default owner for everything in this repository.
+*                       @PolymathWizard
+
+# The specification surface and its machine-readable counterparts change
+# together. Reviewing them as one unit is deliberate.
+/docs/spec/             @PolymathWizard
+/docs/reference/        @PolymathWizard
+/schema/                @PolymathWizard
+/src/bhil_colophon/     @PolymathWizard
+/examples/              @PolymathWizard
+
+# Decision records are append-only in spirit: superseded ADRs are marked, not
+# rewritten.
+/docs/decisions/        @PolymathWizard
