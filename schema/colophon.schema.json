@@ -1,0 +1,234 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://polymathwizard.github.io/BHIL-Colophon-Spec/schema/colophon.schema.json",
+  "title": "BHIL Colophon Block",
+  "description": "One appended block in a colophon region. Block 0 is the origin block and carries the version, identity, and content seal; later blocks carry `prior` and one or more routed payloads.",
+  "type": "object",
+  "properties": {
+    "colophon": {
+      "description": "Spec version. Present on block 0 only.",
+      "type": ["string", "number"],
+      "examples": ["0.2"]
+    },
+    "canon": {
+      "description": "Byte canonicalization. Only LF is defined; CRLF breaks every seal.",
+      "type": "string",
+      "enum": ["lf"]
+    },
+    "type": {
+      "description": "Colophon document type. `run` is Type B (one execution), `skill` is Type A (the skill definition), `sidecar` accompanies a binary deliverable.",
+      "type": "string",
+      "enum": ["run", "skill", "sidecar"]
+    },
+    "run": {
+      "description": "Run identifier, unique per execution.",
+      "type": "string",
+      "pattern": "^RUN-[0-9]{8}-[0-9A-Za-z]{4,}$"
+    },
+    "prior": {
+      "description": "SHA-256 of bytes [0, S_n) where S_n is this block's own delimiter offset. Required on every block after the first.",
+      "type": "string",
+      "minLength": 6
+    },
+    "skill": { "$ref": "#/$defs/skillRef" },
+    "engagement": { "$ref": "#/$defs/engagement" },
+    "origin": { "$ref": "#/$defs/origin" },
+    "content": { "$ref": "#/$defs/content" },
+    "subject": { "$ref": "#/$defs/subject" },
+    "eval": { "$ref": "#/$defs/eval" },
+    "deliverables": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/deliverable" }
+    },
+    "kpi": { "$ref": "#/$defs/kpi" },
+    "tasks": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/task" }
+    },
+    "promote": { "$ref": "#/$defs/promote" },
+    "signal": { "$ref": "#/$defs/signal" },
+    "event": {
+      "description": "Lifecycle event recorded by the router after a human gate.",
+      "type": "string",
+      "enum": ["dispatched", "quarantined", "compact", "deprecated"]
+    },
+    "approved_by": { "type": "string" },
+    "dispatched_to": { "type": "string" }
+  },
+  "additionalProperties": true,
+  "$defs": {
+    "ladder": {
+      "description": "CORTEX maturity ladder position.",
+      "type": "string",
+      "enum": ["L0-raw", "L1-pattern", "L2-named-framework", "L3-skill", "L4-sku"]
+    },
+    "disclosure": {
+      "type": "string",
+      "enum": ["public", "client-shareable", "client-confidential", "internal-only"]
+    },
+    "sha256": {
+      "description": "Hex digest. May be elided for readability as `abc123…def0`.",
+      "type": "string",
+      "minLength": 6
+    },
+    "confidence": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+    "skillRef": {
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "version": { "type": "string" },
+        "sha256": { "$ref": "#/$defs/sha256" },
+        "ladder": { "$ref": "#/$defs/ladder" }
+      },
+      "required": ["name"]
+    },
+    "engagement": {
+      "type": "object",
+      "properties": {
+        "client": { "type": "string" },
+        "code": { "type": "string" },
+        "framework": { "type": "string" }
+      }
+    },
+    "origin": {
+      "type": "object",
+      "properties": {
+        "model": { "type": "string" },
+        "at": { "type": "string", "format": "date-time" },
+        "duration_s": { "type": "number", "minimum": 0 }
+      }
+    },
+    "content": {
+      "description": "Seal over the artifact body, bytes [0, R).",
+      "type": "object",
+      "properties": {
+        "bytes": { "type": "integer", "minimum": 0 },
+        "sha256": { "$ref": "#/$defs/sha256" }
+      },
+      "required": ["sha256"]
+    },
+    "subject": {
+      "description": "The binary artifact a sidecar colophon describes.",
+      "type": "object",
+      "properties": {
+        "path": { "type": "string" },
+        "media_type": { "type": "string" },
+        "bytes": { "type": "integer", "minimum": 0 },
+        "sha256": { "$ref": "#/$defs/sha256" }
+      },
+      "required": ["path", "sha256"]
+    },
+    "eval": {
+      "type": "object",
+      "properties": {
+        "at": { "type": "string", "format": "date" },
+        "trigger_precision": { "$ref": "#/$defs/confidence" },
+        "trigger_recall": { "$ref": "#/$defs/confidence" },
+        "n_cases": { "type": "integer", "minimum": 0 },
+        "note": { "type": "string" }
+      }
+    },
+    "deliverable": {
+      "type": "object",
+      "properties": {
+        "path": { "type": "string" },
+        "route": { "type": "string" },
+        "kind": { "type": "string" },
+        "pages": { "type": "integer", "minimum": 0 },
+        "sha256": { "$ref": "#/$defs/sha256" },
+        "disclosure": { "$ref": "#/$defs/disclosure" },
+        "requires_approval": { "type": "boolean" }
+      },
+      "required": ["path", "route", "sha256"]
+    },
+    "kpi": {
+      "type": "object",
+      "properties": {
+        "route": { "type": "string" },
+        "requires_approval": { "type": "boolean" },
+        "observed": {
+          "description": "Observed values only. Definitions and targets live in front matter.",
+          "type": "object",
+          "properties": {
+            "sources_reviewed": { "type": "integer", "minimum": 0 },
+            "citation_accuracy": { "$ref": "#/$defs/confidence" },
+            "inference_ratio": { "$ref": "#/$defs/confidence" },
+            "framework_reuse": { "type": "integer", "minimum": 0 },
+            "promotion_candidates": { "type": "integer", "minimum": 0 },
+            "hitl_touches": { "type": "integer", "minimum": 0 },
+            "hitl_minutes": { "type": "number", "minimum": 0 },
+            "token_cost": { "type": "integer", "minimum": 0 },
+            "time_to_delivery_h": { "type": "number", "minimum": 0 }
+          },
+          "additionalProperties": true
+        }
+      },
+      "required": ["route", "observed"]
+    },
+    "task": {
+      "type": "object",
+      "properties": {
+        "route": { "type": "string" },
+        "action": { "type": "string" },
+        "assignee": { "type": "string" },
+        "due": { "type": "string", "format": "date" },
+        "blocking": { "type": "boolean" },
+        "requires_approval": { "type": "boolean" },
+        "idempotency_key": {
+          "description": "Stable dedupe key, sha256(engagement + action_kind + subject). Not optional.",
+          "type": "string",
+          "minLength": 4
+        }
+      },
+      "required": ["route", "action", "idempotency_key"]
+    },
+    "promote": {
+      "type": "object",
+      "properties": {
+        "route": { "type": "string" },
+        "requires_approval": { "type": "boolean", "const": true },
+        "candidates": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "working_name": { "type": "string" },
+              "cluster": { "type": "string" },
+              "from_ladder": { "$ref": "#/$defs/ladder" },
+              "to_ladder": { "$ref": "#/$defs/ladder" },
+              "abstract": { "type": "string" },
+              "evidence": { "type": "array", "items": { "type": "string" } },
+              "reuse_count": { "type": "integer", "minimum": 1 },
+              "confidence": { "$ref": "#/$defs/confidence" },
+              "proposed_owner": { "type": "string" }
+            },
+            "required": ["working_name", "to_ladder"]
+          }
+        }
+      },
+      "required": ["route", "requires_approval", "candidates"]
+    },
+    "signal": {
+      "type": "object",
+      "properties": {
+        "route": { "type": "string" },
+        "requires_approval": { "type": "boolean" },
+        "emit": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "subject": { "type": "string" },
+              "kind": { "type": "string" },
+              "observation": { "type": "string" },
+              "confidence": { "$ref": "#/$defs/confidence" },
+              "monitor_until": { "type": "string", "format": "date" }
+            },
+            "required": ["subject", "observation"]
+          }
+        }
+      },
+      "required": ["route", "emit"]
+    }
+  }
+}

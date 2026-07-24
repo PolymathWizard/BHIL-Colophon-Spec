@@ -1,0 +1,28 @@
+---
+name: bhil-locus-brief
+description: Use this skill to produce a LOCUS geospatial intelligence brief for a
+  client engagement. Triggers on "LOCUS brief", "location intelligence", "geospatial
+  analysis", "site selection", or any request for territory or footprint analysis.
+allowed-tools: [web_search, web_fetch, bash_tool, create_file]
+metadata:
+  umr: "PRM-20260724-001"
+  framework: "LOCUS"
+  cluster: "geospatial-intelligence"
+  ladder: "L3-skill"
+  hitl-score: "3"
+  disclosure-tier: "client-confidential"
+  regulatory: "2"
+  routes-deliverable: "client-portal, engagement-archive"
+  routes-kpi: "bhil-metrics"
+  routes-task: "hitl-queue"
+  routes-promotion: "framework-master-table"
+  routes-signal: "sentinel-index"
+  chains-to: "bhil-verdict-memo, bhil-sentinel-scan"
+---
+
+# bhil-locus-brief
+
+The body of the skill definition would follow here. This file is the *grant*:
+every `route:` value any colophon emits must be a member of one of the
+`routes-*` lists above. The skill declares what is possible; the run selects
+from it; the router enforces the boundary.

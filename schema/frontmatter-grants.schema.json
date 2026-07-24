@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://polymathwizard.github.io/BHIL-Colophon-Spec/schema/frontmatter-grants.schema.json",
+  "title": "Agent Skill Front Matter — Capability Grant",
+  "description": "Front matter for a SKILL.md file. The Agent Skills spec allows six top-level keys; everything else nests under `metadata` as flat quoted strings. This is the grant: end matter may only select destinations that appear here.",
+  "type": "object",
+  "properties": {
+    "name": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+    "description": {
+      "description": "The trigger surface. This is what gets loaded into context every session, so it carries only what is needed to decide whether to fire.",
+      "type": "string",
+      "minLength": 20
+    },
+    "license": { "type": "string" },
+    "compatibility": { "type": ["string", "array", "object"] },
+    "allowed-tools": {
+      "type": ["array", "string"],
+      "items": { "type": "string" }
+    },
+    "metadata": { "$ref": "#/$defs/metadata" }
+  },
+  "required": ["name", "description"],
+  "additionalProperties": false,
+  "$defs": {
+    "csv": {
+      "description": "Comma-delimited list as a flat quoted string. Nested properties are avoided because Obsidian cannot round-trip them.",
+      "type": "string"
+    },
+    "metadata": {
+      "type": "object",
+      "properties": {
+        "umr": { "type": "string" },
+        "framework": { "type": "string" },
+        "cluster": { "type": "string" },
+        "ladder": {
+          "type": "string",
+          "enum": ["L0-raw", "L1-pattern", "L2-named-framework", "L3-skill", "L4-sku"]
+        },
+        "hitl-score": {
+          "description": "Supervision floor, 1 to 5. A score of 4 or 5 forces requires_approval on every routed block. A skill cannot lower its own supervision level.",
+          "type": "string",
+          "pattern": "^[1-5]$"
+        },
+        "disclosure-tier": {
+          "type": "string",
+          "enum": ["public", "client-shareable", "client-confidential", "internal-only"]
+        },
+        "regulatory": { "type": "string" },
+        "routes-deliverable": { "$ref": "#/$defs/csv" },
+        "routes-kpi": { "$ref": "#/$defs/csv" },
+        "routes-task": { "$ref": "#/$defs/csv" },
+        "routes-promotion": { "$ref": "#/$defs/csv" },
+        "routes-signal": { "$ref": "#/$defs/csv" },
+        "chains-to": { "$ref": "#/$defs/csv" }
+      },
+      "patternProperties": {
+        "^.*$": {
+          "description": "Every metadata value must be a scalar. Nested mappings and lists are rejected.",
+          "type": ["string", "number", "boolean"]
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}
